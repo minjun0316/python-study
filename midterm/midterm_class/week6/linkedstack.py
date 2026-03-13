@@ -1,0 +1,82 @@
+class LinkedStack:
+    class SNode:
+        def __init__(self, data, link=None):
+            self.data = data
+            self.link = link
+    def __init__(self):
+        self.__top = None
+        self.__count = 0
+    def __del__(self):
+        while self.__top:
+            old = self.__top
+            self.__top = old.link
+            del old
+        self.__count = 0
+    def empty(self):
+        return self.__top == None
+    def size(self):
+        return self.__count
+    def push(self, data):
+        newNode = self.SNode(data, self.__top)
+        self.__top = newNode
+        self.__count += 1
+    def pop(self):
+        if self.empty():
+            print('스택이 비어있습니다.')
+            return
+        old = self.__top
+        self.__top = old.link
+        del old
+        self.__count -= 1
+    def top(self):
+        if self.empty():
+            print('스택이 비어있습니다.')
+            return
+        return self.__top.data
+    def printStack(self):
+        if self.empty():
+            print('스택이 비어있습니다.')
+        else:
+            print('[', end=' ')
+            temp = self.__top
+            while temp:
+                print(temp.data, end=' ')
+                temp = temp.link
+            print(']')
+
+if __name__ == '__main__':
+    import os			# system
+    import sys  		# exit
+
+    # "SNode" is not defined
+    # tNode = SNode(10, None)
+
+    s = LinkedStack()
+    while True:
+        os.system('cls')
+        print('\n ### 스택 구현: 단순연결리스트 ###')
+        print('1) 데이터 삽입: push')
+        print('2) 데이터 삭제: pop')
+        print('3) 전체 출력')
+        print('4) 프로그램 종료\n')
+        print('메뉴 선택: ', end='')
+        choice = int(input())
+
+        match choice:
+            case 1:
+                while True:
+                    num = int(input('삽입 할 데이터 입력(종료: 0): '))
+                    if num == 0:
+                        break
+                    s.push(num)
+            case 2:
+                print(f'\n삭제 된 데이터: {s.top()}')
+                s.pop()
+            case 3:
+                s.printStack()
+            case 4:
+                sys.exit("\n프로그램 종료!!!")
+            case _: print('\n잘못 선택 하셨습니다. \n')
+        os.system('pause')
+
+    del s
